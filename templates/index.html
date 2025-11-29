@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestor de Ordenes</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/styles.css">
+
+  <style>
+    /* AJUSTES PARA EL FOOTER (PIE DE PÁGINA) */
+    html, body {
+        height: 100%;
+        margin: 0;
+    }
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+    /* Esto hace que el contenido principal ocupe todo el espacio disponible, empujando el footer abajo */
+    main {
+        flex: 1; 
+    }
+    
+    /* Estilos del Footer */
+    .app-footer {
+        text-align: center;
+        padding: 20px;
+        background-color: #f1f3f5;
+        color: #868e96;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.85rem;
+        border-top: 1px solid #dee2e6;
+        margin-top: 40px; /* Separación con el contenido */
+    }
+  </style>
+</head>
+<body>
+  <header class="scanner-header">
+    <div class="container header-inner">
+      <h1>Gestor de Ordenes</h1>
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="Buscar por Numero de Orden" />
+        <button id="searchBtn" class="btn btn-primary">Buscar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <aside class="card list-card">
+      <h2>Últimas 50 Ordenes</h2>
+      <ul id="logsList" class="logs-list"></ul>
+    </aside>
+
+    <section class="card detail-card">
+      <div id="detailEmpty" class="empty-state">
+        Seleccioná una orden desde la lista o buscá por Número de Orden
+      </div>
+
+      <div id="detailPanel" style="display:none;">
+        <h2 id="detailTitle">Orden</h2>
+
+        <div class="detail-grid">
+          <table class="detail-table">
+            <tbody id="detailTableBody"></tbody>
+          </table>
+
+          <div class="barcode-box card small" style="text-align: center;">
+            <strong>QR Email Cliente</strong>
+            <div id="mailText" class="mail-text" style="font-size: 0.9em; color: #555; margin-bottom: 10px;"></div>
+
+            <img id="barcodeImg" 
+                 alt="QR Code Email" 
+                 style="width: 200px; height: 200px; margin-top:5px; object-fit: contain;" />
+
+            <div id="eanText" class="ean-text"></div>
+          </div>
+        </div>
+
+        <h3>Productos</h3>
+        <div class="products-box card">
+          <table class="products-table">
+            <thead>
+              <tr><th>SKU</th><th>Nombre</th></tr>
+            </thead>
+            <tbody id="productsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+      Hecho por Lucas de STI
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+python-barcode
+pillow
+jinja2
+qrcode
